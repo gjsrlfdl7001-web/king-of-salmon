@@ -109,6 +109,16 @@ section{margin-top:30px;}
 .sec-head h2{margin:0; font-size:21px; font-weight:900; letter-spacing:-0.02em; line-height:1.3;}
 .sec-sub{margin:-4px 4px 14px; font-size:13px; color:var(--muted); line-height:1.55;}
 
+/* ---------- Size guide ---------- */
+.size-guide{
+  display:flex; align-items:center; gap:8px; flex-wrap:wrap;
+  margin:-4px 4px 14px; padding:10px 12px;
+  background:var(--coral-soft); border:1px solid var(--coral-line); border-radius:14px;
+  font-size:13px; font-weight:600; color:var(--ink-soft); line-height:1.5;
+}
+.size-guide .sg-label{flex:none; font-size:11px; font-weight:800; color:#fff; background:var(--coral-deep); padding:2px 8px; border-radius:999px; letter-spacing:.01em;}
+.size-guide strong{color:var(--ink); font-weight:800;}
+
 /* ---------- Product cards ---------- */
 .product{
   background:var(--card);
@@ -168,10 +178,41 @@ section{margin-top:30px;}
 .qty{min-width:26px; text-align:center; font-weight:900; font-size:15.5px; font-variant-numeric:tabular-nums;}
 .opt.active .qty{color:var(--coral-text);}
 
+/* ---------- Pickup date & time ---------- */
+.pickup-card{background:var(--card); border:1px solid var(--line); border-radius:24px; box-shadow:var(--shadow); padding:16px; display:grid; gap:16px;}
+.pickup-place{display:flex; align-items:center; gap:10px; background:var(--coral-soft); border:1px solid var(--coral-line); border-radius:16px; padding:12px 14px;}
+.pickup-place .pin{font-size:18px; line-height:1; flex:none;}
+.pickup-place .place-text{display:grid; gap:1px; min-width:0;}
+.pickup-place .place-label{font-size:11.5px; font-weight:800; color:var(--coral-text); letter-spacing:.02em;}
+.pickup-place .place-name{font-size:15.5px; font-weight:900; color:var(--ink); letter-spacing:-0.01em; line-height:1.4;}
+.chip-grid{display:grid; gap:8px;}
+.chip-grid[hidden]{display:none;}
+.chip-grid.dates{grid-template-columns:repeat(4, 1fr);}
+.chip-grid.times{grid-template-columns:repeat(4, 1fr);}
+.chip{
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1px;
+  min-height:54px; padding:6px 4px; border-radius:14px;
+  border:1.5px solid var(--line-strong); background:#FFFDFB; color:var(--ink);
+  font-weight:800; font-size:14.5px; letter-spacing:-0.01em; line-height:1.25;
+  cursor:pointer; -webkit-appearance:none; appearance:none;
+  transition:border-color .15s, background .15s, color .15s, transform .08s;
+}
+.chip small{font-size:11.5px; font-weight:700; color:var(--muted); line-height:1.2;}
+.chip:active{transform:scale(.96);}
+.chip[aria-pressed="true"]{border-color:var(--coral); background:var(--coral-soft); color:var(--coral-text); box-shadow:0 0 0 3px rgba(242,98,60,.14);}
+.chip[aria-pressed="true"] small{color:var(--coral-text);}
+.chip:disabled{opacity:.38; cursor:default; background:#F5EFE8; transform:none;}
+.chip-grid.times .chip{min-height:46px; font-size:14.5px; font-variant-numeric:tabular-nums;}
+.chip:focus-visible{outline:3px solid rgba(242,98,60,.45); outline-offset:2px;}
+.time-hint{margin:0; font-size:12.5px; color:var(--muted); line-height:1.5;}
+.time-hint[hidden]{display:none;}
+.chip-grid .grid-empty{grid-column:1 / -1; margin:0; font-size:13px; color:var(--muted); text-align:center; padding:12px; background:#FAF4EE; border-radius:12px;}
+.field.invalid .chip{border-color:#E9B4AA;}
+
 /* ---------- Orderer form ---------- */
 .form-card{background:var(--card); border:1px solid var(--line); border-radius:24px; box-shadow:var(--shadow); padding:18px 16px; display:grid; gap:16px;}
 .field{display:grid; gap:7px;}
-.field label{font-size:13.5px; font-weight:800; color:var(--ink); display:flex; align-items:center; gap:6px;}
+.field label, .field .field-label{font-size:13.5px; font-weight:800; color:var(--ink); display:flex; align-items:center; gap:6px;}
 .req{font-size:10.5px; font-weight:800; color:#fff; background:var(--coral-deep); padding:2px 6px; border-radius:6px; line-height:1.4;}
 .opt-tag{font-size:10.5px; font-weight:700; color:var(--muted); background:#F2E9E0; padding:2px 6px; border-radius:6px; line-height:1.4;}
 .field input, .field textarea{
@@ -307,7 +348,7 @@ section{margin-top:30px;}
       <div class="notice-head"><span class="dot" aria-hidden="true">!</span>구매 전 꼭 확인해주세요</div>
       <p class="notice-lead">연어가 왕 두꺼운 대만대왕연어초밥 🍣 앞으로는 대만 안 가셔도 됩니다!</p>
       <ul class="notice-list">
-        <li><span class="ast" aria-hidden="true">*</span> 폼 작성 후 기재된 계좌로 <strong>'선입금 필수'</strong>입니다.</li>
+        <li><span class="ast" aria-hidden="true">*</span> 주문 문자 발송 후 기재된 계좌로 <strong>'선입금 필수'</strong>입니다.</li>
         <li><span class="ast" aria-hidden="true">*</span> 선입금 확인 후 <strong>'예약문자 순차발송'</strong>됩니다.</li>
         <li><span class="ast" aria-hidden="true">*</span> 무조건 당일섭취 / 서늘한 실온보관(최대 하루)</li>
       </ul>
@@ -317,6 +358,10 @@ section{margin-top:30px;}
     <section id="products" aria-labelledby="productsTitle">
       <div class="sec-head"><span class="step-no" aria-hidden="true">1</span><h2 id="productsTitle">주문 상품 선택</h2></div>
       <p class="sec-sub">원하는 상품과 사이즈를 골라 수량을 맞춰주세요. 중복 선택이 가능해요.</p>
+      <div class="size-guide" role="note">
+        <span class="sg-label">사이즈 안내</span>
+        <span class="sg-text"><strong>왕</strong>(대왕 사이즈) / <strong>왕자</strong>(조금 작은 사이즈)</span>
+      </div>
 
       <!-- 주문1 -->
       <article class="product" data-pid="p1" data-title="주문1. 기본 대만대왕연어초밥 4pcs">
@@ -466,9 +511,38 @@ section{margin-top:30px;}
       </article>
     </section>
 
+    <!-- ================= PICKUP ================= -->
+    <section id="pickup" aria-labelledby="pickupTitle">
+      <div class="sec-head"><span class="step-no" aria-hidden="true">2</span><h2 id="pickupTitle">픽업 날짜 &amp; 시간</h2></div>
+      <p class="sec-sub">픽업 받으실 날짜와 시간을 선택해 주세요. 날짜·시간 모두 필수예요.</p>
+
+      <div class="pickup-card">
+        <div class="pickup-place">
+          <span class="pin" aria-hidden="true">📍</span>
+          <div class="place-text">
+            <span class="place-label">픽업 장소</span>
+            <strong class="place-name">쌍촌동 1296-16 애양빌</strong>
+          </div>
+        </div>
+
+        <div class="field" id="field-date">
+          <div class="field-label" id="dateLabel">픽업 날짜 <span class="req">필수</span></div>
+          <div class="chip-grid dates" id="dateChips" role="group" aria-labelledby="dateLabel"></div>
+          <p class="err" id="dateErr" hidden></p>
+        </div>
+
+        <div class="field" id="field-time">
+          <div class="field-label" id="timeLabel">픽업 시간 <span class="req">필수</span></div>
+          <p class="time-hint" id="timeHint">날짜를 먼저 선택하면 픽업 가능한 시간이 표시돼요.</p>
+          <div class="chip-grid times" id="timeChips" role="group" aria-labelledby="timeLabel" hidden></div>
+          <p class="err" id="timeErr" hidden></p>
+        </div>
+      </div>
+    </section>
+
     <!-- ================= ORDERER ================= -->
     <section id="orderer" aria-labelledby="ordererTitle">
-      <div class="sec-head"><span class="step-no" aria-hidden="true">2</span><h2 id="ordererTitle">주문자 정보</h2></div>
+      <div class="sec-head"><span class="step-no" aria-hidden="true">3</span><h2 id="ordererTitle">주문자 정보</h2></div>
       <p class="sec-sub">예약문자를 보내드릴 정보예요. 오탈자가 없게 입력해 주세요.</p>
 
       <div class="form-card">
@@ -495,7 +569,7 @@ section{margin-top:30px;}
 
     <!-- ================= PAYMENT ================= -->
     <section id="pay" aria-labelledby="payTitle">
-      <div class="sec-head"><span class="step-no" aria-hidden="true">3</span><h2 id="payTitle">입금 계좌 &amp; 주문서 전송</h2></div>
+      <div class="sec-head"><span class="step-no" aria-hidden="true">4</span><h2 id="payTitle">입금 계좌 &amp; 주문서 전송</h2></div>
       <p class="sec-sub">주문서를 문자로 보내고, 아래 계좌로 선입금해 주세요.</p>
 
       <div class="account-card">
@@ -569,6 +643,16 @@ section{margin-top:30px;}
     holder: "유*원"
   };
 
+  /* ===== 픽업 설정 (여기만 바꾸면 날짜·시간 옵션이 자동 반영됩니다) ===== */
+  /* 픽업 날짜는 고객이 접속한 한국시간(KST) 오늘부터 PICKUP_DAYS일치가 자동 생성됩니다. */
+  const PICKUP_DAYS = 7; /* 오늘 포함 7일(오늘 ~ +6일) */
+  /* 휴무 요일: 0=일, 1=월, 2=화, 3=수, 4=목, 5=금, 6=토. 예) [1] → 월요일 자동 제외 */
+  const CLOSED_WEEKDAYS = [];
+  /* 픽업 시간대 (원본 구글폼 기준 · 픽업 장소: 쌍촌동 1296-16 애양빌) */
+  const PICKUP_TIMES_WEEKDAY = ["12:00", "13:00", "14:00", "15:00", "16:00", "17:00", "18:00", "19:00"]; /* 월~금 12:00~19:00 */
+  const PICKUP_TIMES_WEEKEND = ["11:00", "12:00", "13:00", "14:00", "15:00", "16:00", "17:00", "18:00", "19:00"]; /* 토·일 11:00~19:00 */
+  const DOW_KO = ["일", "월", "화", "수", "목", "금", "토"];
+
   const IS_IOS = /iPad|iPhone|iPod/.test(navigator.userAgent) ||
     (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
   const IS_MOBILE = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
@@ -590,8 +674,13 @@ section{margin-top:30px;}
   const itemCountEl = $('#itemCount');
   const toastEl = $('#toast');
   const appHintEl = $('#appHint');
+  const dateChipsEl = $('#dateChips');
+  const timeChipsEl = $('#timeChips');
+  const timeHintEl = $('#timeHint');
 
   const state = {}; /* "pid|sid" -> qty */
+  const pickup = { date: null, time: null }; /* date: "YYYY-MM-DD" */
+  let pickupDates = []; /* KST 오늘 기준 PICKUP_DAYS일치 (CLOSED_WEEKDAYS 제외) */
 
   function qtyKey(pid, sid) { return pid + '|' + sid; }
   function getQty(pid, sid) { return state[qtyKey(pid, sid)] || 0; }
@@ -693,6 +782,122 @@ section{margin-top:30px;}
     refresh();
   });
 
+  /* ---------- Pickup date & time ---------- */
+  function todayKST() {
+    return new Date(Date.now() + 9 * 60 * 60 * 1000).toISOString().slice(0, 10);
+  }
+  function addDaysISO(iso, n) {
+    const t = new Date(iso + 'T00:00:00Z');
+    t.setUTCDate(t.getUTCDate() + n);
+    return t.toISOString().slice(0, 10);
+  }
+  function dowOf(iso) { return new Date(iso + 'T00:00:00Z').getUTCDay(); }
+  function shortDate(iso) {
+    const p = iso.split('-');
+    return Number(p[1]) + '/' + Number(p[2]);
+  }
+  function dateLabel(iso) {
+    return shortDate(iso) + ' (' + DOW_KO[dowOf(iso)] + ')';
+  }
+  function timesForDate(iso) {
+    const dow = dowOf(iso);
+    return (dow === 0 || dow === 6) ? PICKUP_TIMES_WEEKEND.slice() : PICKUP_TIMES_WEEKDAY.slice();
+  }
+  function buildPickupDates() {
+    const today = todayKST();
+    const list = [];
+    for (let i = 0; i < PICKUP_DAYS; i++) {
+      const iso = addDaysISO(today, i);
+      if (CLOSED_WEEKDAYS.indexOf(dowOf(iso)) !== -1) continue;
+      list.push({ date: iso, times: timesForDate(iso) });
+    }
+    return list;
+  }
+
+  function renderDateChips() {
+    const today = todayKST();
+    dateChipsEl.textContent = '';
+    pickupDates.forEach(function (d) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'chip';
+      btn.dataset.date = d.date;
+      btn.setAttribute('aria-pressed', pickup.date === d.date ? 'true' : 'false');
+      const main = document.createElement('span');
+      main.textContent = shortDate(d.date);
+      const sub = document.createElement('small');
+      sub.textContent = (d.date === today) ? '오늘' : DOW_KO[dowOf(d.date)] + '요일';
+      btn.appendChild(main);
+      btn.appendChild(sub);
+      btn.setAttribute('aria-label', shortDate(d.date) + ' ' + DOW_KO[dowOf(d.date)] + '요일' + (d.date === today ? ' (오늘)' : ''));
+      dateChipsEl.appendChild(btn);
+    });
+    if (!pickupDates.length) {
+      const empty = document.createElement('p');
+      empty.className = 'grid-empty';
+      empty.textContent = '현재 예약 가능한 픽업 날짜가 없어요.';
+      dateChipsEl.appendChild(empty);
+    }
+  }
+
+  function renderTimeChips() {
+    timeChipsEl.textContent = '';
+    if (!pickup.date) {
+      timeChipsEl.hidden = true;
+      timeHintEl.hidden = false;
+      timeHintEl.textContent = pickupDates.length
+        ? '날짜를 먼저 선택하면 픽업 가능한 시간이 표시돼요.'
+        : '예약 가능한 픽업 날짜가 없어요. 매장으로 문의해 주세요.';
+      return;
+    }
+    const times = timesForDate(pickup.date);
+    timeChipsEl.hidden = false;
+    timeHintEl.hidden = false;
+    timeHintEl.textContent = dateLabel(pickup.date) + ' 픽업 가능 시간 · ' + times[0] + ' ~ ' + times[times.length - 1];
+    times.forEach(function (t) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'chip';
+      btn.dataset.time = t;
+      btn.textContent = t;
+      btn.setAttribute('aria-pressed', pickup.time === t ? 'true' : 'false');
+      timeChipsEl.appendChild(btn);
+    });
+  }
+
+  function syncPickupUI() {
+    $$('#dateChips .chip').forEach(function (b) {
+      b.setAttribute('aria-pressed', b.dataset.date === pickup.date ? 'true' : 'false');
+    });
+    renderTimeChips();
+  }
+
+  function initPickup() {
+    pickupDates = buildPickupDates();
+    renderDateChips();
+    syncPickupUI();
+  }
+
+  dateChipsEl.addEventListener('click', function (e) {
+    const btn = e.target.closest('.chip');
+    if (!btn || btn.disabled) return;
+    pickup.date = btn.dataset.date;
+    if (pickup.time && timesForDate(pickup.date).indexOf(pickup.time) === -1) pickup.time = null;
+    clearFieldError('field-date', 'dateErr');
+    clearFieldError('field-time', 'timeErr');
+    syncPickupUI();
+    updateSmsLink();
+  });
+
+  timeChipsEl.addEventListener('click', function (e) {
+    const btn = e.target.closest('.chip');
+    if (!btn) return;
+    pickup.time = btn.dataset.time;
+    clearFieldError('field-time', 'timeErr');
+    syncPickupUI();
+    updateSmsLink();
+  });
+
   /* ---------- Phone formatting ---------- */
   function formatPhone(digits) {
     const d = String(digits || '').replace(/\D/g, '').slice(0, 11);
@@ -748,6 +953,7 @@ section{margin-top:30px;}
       lines.push('- (선택한 상품 없음)');
     }
     lines.push('');
+    lines.push('픽업 일시: ' + (pickup.date && pickup.time ? dateLabel(pickup.date) + ' ' + pickup.time : '(미선택)'));
     lines.push('총 입금액: ' + fmt(total) + '원');
     lines.push('입금자명: ' + (name || '(미입력)'));
     lines.push('연락처: ' + (phone || '(미입력)'));
@@ -784,6 +990,9 @@ section{margin-top:30px;}
 
     const res = refresh();
 
+    clearFieldError('field-date', 'dateErr');
+    clearFieldError('field-time', 'timeErr');
+
     if (res.count === 0) {
       showToast('주문하실 상품을 먼저 선택해 주세요.');
       document.getElementById('products').scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -791,6 +1000,16 @@ section{margin-top:30px;}
     }
 
     let ok = true;
+    let pickupOk = true;
+    if (!pickup.date) {
+      setFieldError('field-date', 'dateErr', '픽업 날짜를 선택해 주세요.');
+      pickupOk = false;
+      ok = false;
+    } else if (!pickup.time) {
+      setFieldError('field-time', 'timeErr', '픽업 시간을 선택해 주세요.');
+      pickupOk = false;
+      ok = false;
+    }
     if (!nameEl.value.trim()) {
       setFieldError('field-name', 'nameErr', '성함을 입력해 주세요.');
       ok = false;
@@ -805,12 +1024,12 @@ section{margin-top:30px;}
     }
 
     if (!ok) {
-      showToast('주문자 정보를 확인해 주세요.');
+      showToast(pickupOk ? '주문자 정보를 확인해 주세요.' : '픽업 날짜와 시간을 선택해 주세요.');
       const firstInvalid = $('.field.invalid');
       if (firstInvalid) {
         firstInvalid.scrollIntoView({ behavior: 'smooth', block: 'center' });
         const input = firstInvalid.querySelector('input, textarea');
-        if (input) setTimeout(function () { input.focus({ preventScroll: true }); }, 350);
+        if (input && input.offsetParent !== null) setTimeout(function () { input.focus({ preventScroll: true }); }, 350);
       }
       return;
     }
@@ -892,6 +1111,7 @@ section{margin-top:30px;}
   });
 
   /* ---------- Init ---------- */
+  initPickup();
   refresh();
 })();
 </script>
