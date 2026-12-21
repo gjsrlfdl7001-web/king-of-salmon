@@ -1,0 +1,899 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FAF5EF">
+<title>👑 킹오브살몬 | 주문하기</title>
+<meta name="description" content="연어가 왕 두꺼운 대만대왕연어초밥 🍣 앞으로는 대만 안 가셔도 됩니다! 킹오브살몬 주문 페이지">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%91%91%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800;900&family=Noto+Serif+KR:wght@700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FAF5EF;
+  --page:#EDE3D9;
+  --card:#FFFFFF;
+  --ink:#241F1C;
+  --ink-soft:#463C36;
+  --muted:#74655B;
+  --line:#EEE3D8;
+  --line-strong:#E2D4C6;
+  --coral:#F2623C;
+  --coral-deep:#D5401C;
+  --coral-text:#B53714;
+  --coral-soft:#FFF1EA;
+  --coral-line:#FFD2C0;
+  --charcoal:#241F1C;
+  --gold:#F6C453;
+  --shadow:0 12px 30px -18px rgba(92,52,30,.38);
+}
+*{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+html{-webkit-text-size-adjust:100%;}
+body{
+  margin:0;
+  background:var(--page);
+  color:var(--ink);
+  font-family:'Noto Sans KR',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic','Segoe UI',Roboto,sans-serif;
+  line-height:1.5;
+  letter-spacing:-0.01em;
+  word-break:keep-all;
+  overflow-x:hidden;
+}
+button,input,textarea{font:inherit; color:inherit;}
+img{display:block; max-width:100%;}
+.app{
+  width:100%;
+  max-width:480px;
+  margin:0 auto;
+  min-height:100vh;
+  background:
+    radial-gradient(120% 34% at 50% 0%, #FFE7DA 0%, rgba(255,231,218,0) 68%),
+    var(--bg);
+  padding:14px 18px 112px;
+  box-shadow:0 0 60px rgba(80,50,30,.08);
+}
+
+/* ---------- Hero ---------- */
+.hero{padding-top:4px;}
+.hero-media{
+  border-radius:26px;
+  overflow:hidden;
+  background:#fff;
+  border:1px solid rgba(255,255,255,.75);
+  box-shadow:0 26px 44px -28px rgba(180,70,30,.5);
+}
+.hero-media img{width:100%; height:auto; aspect-ratio:1011 / 553; object-fit:cover;}
+.brand{text-align:center; margin-top:18px;}
+.brand h1{
+  margin:0;
+  font-family:'Noto Serif KR','Noto Sans KR',serif;
+  font-weight:900;
+  font-size:31px;
+  line-height:1.25;
+  letter-spacing:-0.03em;
+}
+.brand h1 .crown{font-size:27px; margin-right:5px; display:inline-block; transform:translateY(-1px);}
+.brand .tagline{margin:10px 0 0; font-size:14.5px; line-height:1.6; color:var(--ink-soft); font-weight:500;}
+.brand .tagline strong{display:block; color:var(--coral-text); font-weight:800; font-size:15.5px;}
+
+/* ---------- Notice ---------- */
+.notice{
+  position:relative;
+  margin-top:20px;
+  background:var(--card);
+  border:1px solid var(--coral-line);
+  border-radius:22px;
+  padding:16px 18px 16px;
+  box-shadow:var(--shadow);
+  overflow:hidden;
+}
+.notice::after{
+  content:""; position:absolute; right:-38px; top:-42px; width:128px; height:128px; border-radius:50%;
+  background:radial-gradient(circle at 35% 35%, #FFE0CF 0%, rgba(255,224,207,0) 72%);
+  pointer-events:none;
+}
+.notice-head{display:flex; align-items:center; gap:8px; font-size:13px; font-weight:800; letter-spacing:.02em; color:var(--coral-text); position:relative; z-index:1;}
+.notice-head .dot{width:20px; height:20px; border-radius:50%; background:var(--coral); color:#fff; font-size:12px; display:inline-flex; align-items:center; justify-content:center; font-weight:900; flex:none;}
+.notice-lead{margin:10px 0 0; font-size:15.5px; font-weight:800; line-height:1.5; color:var(--ink); position:relative; z-index:1;}
+.notice-list{list-style:none; margin:12px 0 0; padding:12px 0 0; border-top:1px dashed var(--line-strong); display:grid; gap:8px; position:relative; z-index:1;}
+.notice-list li{display:block; font-size:13.5px; line-height:1.55; color:var(--ink-soft); font-weight:500;}
+.notice-list .ast{color:var(--coral); font-weight:900; margin-right:5px;}
+.notice-list strong{color:var(--coral-text); font-weight:800;}
+
+/* ---------- Sections ---------- */
+section{margin-top:30px;}
+.sec-head{display:flex; align-items:center; gap:9px; margin:0 4px 12px;}
+.step-no{width:24px; height:24px; flex:none; border-radius:8px; background:var(--coral); color:#fff; font-size:13px; font-weight:900; display:inline-flex; align-items:center; justify-content:center;}
+.sec-head h2{margin:0; font-size:21px; font-weight:900; letter-spacing:-0.02em; line-height:1.3;}
+.sec-sub{margin:-4px 4px 14px; font-size:13px; color:var(--muted); line-height:1.55;}
+
+/* ---------- Product cards ---------- */
+.product{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:24px;
+  overflow:hidden;
+  box-shadow:var(--shadow);
+  transition:border-color .18s, box-shadow .18s;
+}
+.product + .product{margin-top:16px;}
+.product.has-item{border-color:var(--coral-line); box-shadow:0 16px 36px -22px rgba(213,64,28,.5);}
+.p-media{position:relative; aspect-ratio:1 / 1; background:#F3EDE6; overflow:hidden;}
+.p-media img{width:100%; height:100%; object-fit:cover; transition:transform .5s ease;}
+.product.has-item .p-media img{transform:scale(1.025);}
+.p-chip{position:absolute; top:12px; left:12px; background:rgba(36,31,28,.82); -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px); color:#fff; font-size:12px; font-weight:800; letter-spacing:.02em; padding:5px 11px; border-radius:999px;}
+.p-photo-hint{position:absolute; right:12px; bottom:12px; background:rgba(255,255,255,.92); color:var(--ink-soft); font-size:11px; font-weight:600; padding:4px 9px; border-radius:999px;}
+.p-body{padding:16px 16px 14px;}
+.p-title{margin:0; font-size:17.5px; font-weight:900; letter-spacing:-0.02em; line-height:1.35;}
+.p-title .pcs{color:var(--coral-deep); font-weight:900; margin-left:3px;}
+.p-desc{margin:6px 0 0; font-size:13px; color:var(--muted); line-height:1.5;}
+.p-note{margin:5px 0 0; font-size:12px; color:#8E7D70; line-height:1.5;}
+.p-pill{display:inline-flex; align-items:center; gap:5px; margin-top:10px; padding:5px 10px; border-radius:999px; background:var(--coral-soft); color:var(--coral-text); font-size:12px; font-weight:700;}
+.opts{margin-top:10px; display:grid; gap:8px;}
+.opt{
+  display:flex; align-items:center; justify-content:space-between; gap:8px;
+  padding:6px 8px 6px 12px;
+  border-radius:16px;
+  border:1.5px solid var(--line);
+  background:#FFFDFB;
+  transition:border-color .15s, background .15s;
+}
+.opt.active{border-color:var(--coral); background:var(--coral-soft);}
+.opt-info{display:flex; align-items:center; gap:6px; min-width:0; flex-wrap:wrap; padding:2px 0;}
+.size-badge{
+  display:inline-flex; align-items:center; justify-content:center;
+  min-width:36px; height:26px; padding:0 9px; border-radius:8px;
+  font-size:12.5px; font-weight:800; background:var(--charcoal); color:#fff;
+  border:1.5px solid var(--charcoal);
+}
+.opt[data-sid="prince"] .size-badge{background:#fff; color:var(--charcoal); border-color:#D6C8BB;}
+.opt .weight{font-size:12px; color:var(--muted); font-weight:600;}
+.opt .price{font-size:15.5px; font-weight:900; letter-spacing:-0.01em; white-space:nowrap;}
+.stepper{display:flex; align-items:center; flex:none; border:1.5px solid var(--line-strong); border-radius:999px; background:#fff; padding:1px; transition:border-color .15s;}
+.opt.active .stepper{border-color:var(--coral);}
+.step-btn{
+  width:40px; height:40px; border:0; border-radius:50%; background:transparent;
+  font-size:20px; font-weight:700; line-height:1; display:inline-flex; align-items:center; justify-content:center;
+  cursor:pointer; color:var(--charcoal); user-select:none;
+  transition:background .12s, transform .08s, color .12s;
+}
+.step-btn:active{transform:scale(.92);}
+.step-btn.plus{background:var(--charcoal); color:#fff;}
+.opt.active .step-btn.plus{background:var(--coral-deep);}
+.step-btn.minus{color:var(--coral-text);}
+.step-btn:disabled{color:#C9BCB1; cursor:default; opacity:.6;}
+.step-btn:focus-visible, .mini-btn:focus-visible, .btn:focus-visible, .bar-btn:focus-visible{outline:3px solid rgba(242,98,60,.45); outline-offset:2px;}
+.qty{min-width:26px; text-align:center; font-weight:900; font-size:15.5px; font-variant-numeric:tabular-nums;}
+.opt.active .qty{color:var(--coral-text);}
+
+/* ---------- Orderer form ---------- */
+.form-card{background:var(--card); border:1px solid var(--line); border-radius:24px; box-shadow:var(--shadow); padding:18px 16px; display:grid; gap:16px;}
+.field{display:grid; gap:7px;}
+.field label{font-size:13.5px; font-weight:800; color:var(--ink); display:flex; align-items:center; gap:6px;}
+.req{font-size:10.5px; font-weight:800; color:#fff; background:var(--coral-deep); padding:2px 6px; border-radius:6px; line-height:1.4;}
+.opt-tag{font-size:10.5px; font-weight:700; color:var(--muted); background:#F2E9E0; padding:2px 6px; border-radius:6px; line-height:1.4;}
+.field input, .field textarea{
+  width:100%; border:1.5px solid var(--line-strong); background:#FFFDFB; border-radius:14px;
+  padding:12px 14px; font-size:16px; font-weight:500; outline:none; appearance:none;
+  transition:border-color .15s, box-shadow .15s, background .15s;
+}
+.field input{height:50px;}
+.field textarea{resize:none; line-height:1.55; min-height:84px;}
+.field input::placeholder, .field textarea::placeholder{color:#A9998D; font-weight:400; font-size:14px;}
+.field input:focus, .field textarea:focus{border-color:var(--coral); box-shadow:0 0 0 4px rgba(242,98,60,.14); background:#fff;}
+.field.invalid input, .field.invalid textarea{border-color:#D93B2B; background:#FFF8F6;}
+.err{margin:0; font-size:12.5px; color:#C4311F; font-weight:700;}
+.err[hidden]{display:none;}
+.privacy{margin:0; padding-top:12px; border-top:1px dashed var(--line-strong); font-size:11.5px; color:var(--muted); line-height:1.6;}
+
+/* ---------- Account & payment ---------- */
+.account-card{background:var(--card); border:1px solid var(--line); border-radius:24px; box-shadow:var(--shadow); padding:16px;}
+.acct-top{display:flex; align-items:center; justify-content:space-between; gap:8px;}
+.bank-chip{display:inline-flex; align-items:center; gap:6px; font-size:12.5px; font-weight:800; color:#3B2E00; background:#FEE500; padding:5px 10px; border-radius:8px;}
+.bank-chip::before{content:""; width:8px; height:8px; border-radius:50%; background:#3B2E00;}
+.holder{font-size:12.5px; font-weight:600; color:var(--muted);}
+.acct-row{display:flex; align-items:center; justify-content:space-between; gap:8px; margin-top:10px;}
+.acct-no{font-size:21px; font-weight:900; letter-spacing:.005em; font-variant-numeric:tabular-nums; color:var(--ink); white-space:nowrap;}
+.mini-btn{
+  flex:none; border:1.5px solid var(--charcoal); background:#fff; color:var(--charcoal);
+  height:40px; padding:0 12px; border-radius:12px; font-size:12.5px; font-weight:800;
+  display:inline-flex; align-items:center; gap:5px; cursor:pointer;
+  transition:background .12s, transform .08s;
+}
+.mini-btn:active{transform:scale(.96); background:#F5EFE8;}
+.summary{margin-top:14px; padding-top:14px; border-top:1px dashed var(--line-strong);}
+.summary-head{display:flex; justify-content:space-between; align-items:center; font-size:13px; font-weight:800; color:var(--ink-soft);}
+.summary-head .cnt{color:var(--coral-text); font-weight:800;}
+.summary-list{list-style:none; margin:10px 0 0; padding:0; display:grid; gap:8px;}
+.summary-list .empty{font-size:13px; color:var(--muted); background:#FAF4EE; border-radius:12px; padding:12px; text-align:center;}
+.sum-item{background:#FAF5EF; border-radius:14px; padding:10px 12px; display:grid; gap:3px;}
+.sum-title{font-size:13px; font-weight:800; line-height:1.4;}
+.sum-opt{display:block; font-size:12.5px; color:var(--muted); line-height:1.5;}
+.total-row{display:flex; align-items:baseline; justify-content:space-between; margin-top:14px; padding-top:12px; border-top:1px solid var(--line);}
+.total-row span{font-size:14px; font-weight:800;}
+.total-row strong{font-size:27px; font-weight:900; color:var(--coral-deep); letter-spacing:-0.02em; font-variant-numeric:tabular-nums;}
+
+.pay-actions{margin-top:16px; display:grid; gap:10px;}
+.btn{
+  width:100%; min-height:54px; border:0; border-radius:16px; padding:10px 14px;
+  font-size:16px; font-weight:800; letter-spacing:-0.01em; line-height:1.35; text-align:center;
+  display:inline-flex; align-items:center; justify-content:center; gap:8px;
+  text-decoration:none; cursor:pointer;
+  transition:transform .08s, filter .12s, background .12s;
+}
+.btn:active{transform:scale(.985);}
+.btn-primary{background:linear-gradient(135deg,#E8522A 0%,#D5401C 100%); color:#fff; box-shadow:0 12px 24px -10px rgba(213,64,28,.55);}
+.btn-kakao{background:#FEE500; color:#191600; min-height:52px; font-size:13.5px; border-radius:14px;}
+.btn-toss{background:#0064FF; color:#fff; min-height:52px; font-size:14.5px; border-radius:14px;}
+.btn-ghost{background:#fff; border:1.5px solid var(--line-strong); color:var(--ink); min-height:50px; font-size:14.5px; border-radius:14px;}
+.helper-grid{display:grid; grid-template-columns:1.15fr .85fr; gap:8px;}
+.sms-note{margin:0; font-size:12px; color:var(--muted); text-align:center; line-height:1.55;}
+.app-hint{margin:0; font-size:12px; color:var(--muted); text-align:center; line-height:1.55; background:#F4ECE4; border-radius:12px; padding:10px 12px;}
+.app-hint[hidden]{display:none;}
+
+.foot{margin-top:30px; padding:18px 0 4px; border-top:1px solid var(--line); text-align:center; font-size:12px; color:var(--muted); line-height:1.75;}
+.foot strong{color:var(--ink-soft); font-weight:800;}
+
+/* ---------- Bottom bar & toast ---------- */
+.bottom-bar{
+  position:fixed; left:50%; bottom:0; transform:translateX(-50%);
+  width:100%; max-width:480px; z-index:50;
+  display:flex; align-items:center; gap:12px;
+  padding:10px 16px calc(10px + env(safe-area-inset-bottom));
+  background:rgba(255,253,250,.97);
+  -webkit-backdrop-filter:blur(14px); backdrop-filter:blur(14px);
+  border-top:1px solid var(--line);
+  box-shadow:0 -10px 30px -24px rgba(70,40,20,.4);
+}
+.bar-total{flex:1; min-width:0; display:flex; flex-direction:column; gap:1px;}
+.bar-total span{font-size:11.5px; font-weight:700; color:var(--muted);}
+.bar-total strong{font-size:20px; font-weight:900; letter-spacing:-0.02em; font-variant-numeric:tabular-nums;}
+.bar-total strong.nonzero{color:var(--coral-deep);}
+.bar-btn{
+  flex:none; border:0; height:50px; padding:0 17px; border-radius:15px;
+  background:linear-gradient(135deg,#E8522A,#D5401C); color:#fff;
+  font-size:15px; font-weight:800; display:inline-flex; align-items:center; gap:6px;
+  box-shadow:0 10px 20px -10px rgba(213,64,28,.6); cursor:pointer;
+  transition:transform .08s;
+}
+.bar-btn:active{transform:scale(.97);}
+.toast{
+  position:fixed; left:50%; bottom:calc(96px + env(safe-area-inset-bottom));
+  transform:translate(-50%, 12px);
+  width:max-content; max-width:calc(100% - 36px);
+  background:rgba(36,31,28,.94); color:#fff;
+  font-size:13.5px; font-weight:600; line-height:1.45; text-align:center;
+  padding:12px 18px; border-radius:16px;
+  box-shadow:0 12px 30px rgba(0,0,0,.25);
+  opacity:0; pointer-events:none; transition:opacity .22s, transform .22s; z-index:60;
+}
+.toast.show{opacity:1; transform:translate(-50%, 0);}
+
+@media (max-width: 350px){
+  .app{padding-left:14px; padding-right:14px;}
+  .acct-row{flex-wrap:wrap;}
+  .acct-no{font-size:19px;}
+  .helper-grid{grid-template-columns:1fr;}
+  .bar-btn{padding:0 13px; font-size:14px;}
+}
+
+@media (prefers-reduced-motion: reduce){
+  *{transition:none !important; animation:none !important;}
+}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <!-- ================= HERO ================= -->
+  <header class="hero">
+    <div class="hero-media">
+      <img src="assets/hero.jpg" alt="킹오브살몬 대만 대왕연어초밥" width="1011" height="553">
+    </div>
+    <div class="brand">
+      <h1><span class="crown" aria-hidden="true">👑</span> 킹오브살몬</h1>
+      <p class="tagline">
+        <strong>연어가 왕 두꺼운 대만대왕연어초밥 🍣</strong>
+        앞으로는 대만 안 가셔도 됩니다!
+      </p>
+    </div>
+  </header>
+
+  <main>
+    <!-- ================= NOTICE ================= -->
+    <section class="notice" aria-label="구매 전 꼭 확인해주세요">
+      <div class="notice-head"><span class="dot" aria-hidden="true">!</span>구매 전 꼭 확인해주세요</div>
+      <p class="notice-lead">연어가 왕 두꺼운 대만대왕연어초밥 🍣 앞으로는 대만 안 가셔도 됩니다!</p>
+      <ul class="notice-list">
+        <li><span class="ast" aria-hidden="true">*</span> 폼 작성 후 기재된 계좌로 <strong>'선입금 필수'</strong>입니다.</li>
+        <li><span class="ast" aria-hidden="true">*</span> 선입금 확인 후 <strong>'예약문자 순차발송'</strong>됩니다.</li>
+        <li><span class="ast" aria-hidden="true">*</span> 무조건 당일섭취 / 서늘한 실온보관(최대 하루)</li>
+      </ul>
+    </section>
+
+    <!-- ================= PRODUCTS ================= -->
+    <section id="products" aria-labelledby="productsTitle">
+      <div class="sec-head"><span class="step-no" aria-hidden="true">1</span><h2 id="productsTitle">주문 상품 선택</h2></div>
+      <p class="sec-sub">원하는 상품과 사이즈를 골라 수량을 맞춰주세요. 중복 선택이 가능해요.</p>
+
+      <!-- 주문1 -->
+      <article class="product" data-pid="p1" data-title="주문1. 기본 대만대왕연어초밥 4pcs">
+        <div class="p-media">
+          <img src="assets/menu1.jpg" alt="기본 대만대왕연어초밥" width="1254" height="1254">
+          <span class="p-chip">주문1</span>
+          <span class="p-photo-hint">사진은 2pcs</span>
+        </div>
+        <div class="p-body">
+          <h3 class="p-title">기본 대만대왕연어초밥 <span class="pcs">4pcs</span></h3>
+          <p class="p-note">* 위 사진은 2pcs이며, 4pcs 기준 금액입니다.</p>
+          <span class="p-pill">🧊 아이스팩+보냉팩포장제공</span>
+          <div class="opts">
+            <div class="opt" data-sid="king" data-label="왕" data-unit="23900">
+              <div class="opt-info"><span class="size-badge">왕</span><strong class="price">23,900원</strong></div>
+              <div class="stepper" role="group" aria-label="주문1 기본 대만대왕연어초밥 왕 수량">
+                <button type="button" class="step-btn minus" data-delta="-1" aria-label="주문1 왕 수량 줄이기" disabled>−</button>
+                <span class="qty" aria-live="polite">0</span>
+                <button type="button" class="step-btn plus" data-delta="1" aria-label="주문1 왕 수량 늘리기">+</button>
+              </div>
+            </div>
+            <div class="opt" data-sid="prince" data-label="왕자" data-unit="16900">
+              <div class="opt-info"><span class="size-badge">왕자</span><strong class="price">16,900원</strong></div>
+              <div class="stepper" role="group" aria-label="주문1 기본 대만대왕연어초밥 왕자 수량">
+                <button type="button" class="step-btn minus" data-delta="-1" aria-label="주문1 왕자 수량 줄이기" disabled>−</button>
+                <span class="qty" aria-live="polite">0</span>
+                <button type="button" class="step-btn plus" data-delta="1" aria-label="주문1 왕자 수량 늘리기">+</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 주문2 -->
+      <article class="product" data-pid="p2" data-title="주문2. 불닭 대만대왕연어초밥 4pcs">
+        <div class="p-media">
+          <img src="assets/menu2.jpg" alt="불닭 대만대왕연어초밥" width="1254" height="1254" loading="lazy">
+          <span class="p-chip">주문2</span>
+          <span class="p-photo-hint">사진은 2pcs</span>
+        </div>
+        <div class="p-body">
+          <h3 class="p-title">불닭 대만대왕연어초밥 <span class="pcs">4pcs</span></h3>
+          <p class="p-note">* 위 사진은 2pcs이며, 4pcs 기준 금액입니다.</p>
+          <span class="p-pill">🧊 아이스팩+보냉팩포장제공</span>
+          <div class="opts">
+            <div class="opt" data-sid="king" data-label="왕" data-unit="25900">
+              <div class="opt-info"><span class="size-badge">왕</span><strong class="price">25,900원</strong></div>
+              <div class="stepper" role="group" aria-label="주문2 불닭 대만대왕연어초밥 왕 수량">
+                <button type="button" class="step-btn minus" data-delta="-1" aria-label="주문2 왕 수량 줄이기" disabled>−</button>
+                <span class="qty" aria-live="polite">0</span>
+                <button type="button" class="step-btn plus" data-delta="1" aria-label="주문2 왕 수량 늘리기">+</button>
+              </div>
+            </div>
+            <div class="opt" data-sid="prince" data-label="왕자" data-unit="18900">
+              <div class="opt-info"><span class="size-badge">왕자</span><strong class="price">18,900원</strong></div>
+              <div class="stepper" role="group" aria-label="주문2 불닭 대만대왕연어초밥 왕자 수량">
+                <button type="button" class="step-btn minus" data-delta="-1" aria-label="주문2 왕자 수량 줄이기" disabled>−</button>
+                <span class="qty" aria-live="polite">0</span>
+                <button type="button" class="step-btn plus" data-delta="1" aria-label="주문2 왕자 수량 늘리기">+</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 주문3 -->
+      <article class="product" data-pid="p3" data-title="주문3. 기본+불닭 반반 대만대왕연어초밥 2+2pcs">
+        <div class="p-media">
+          <img src="assets/menu3.jpg" alt="기본+불닭 반반 대만대왕연어초밥" width="1254" height="1254" loading="lazy">
+          <span class="p-chip">주문3</span>
+        </div>
+        <div class="p-body">
+          <h3 class="p-title">기본+불닭 반반 대만대왕연어초밥 <span class="pcs">2+2pcs</span></h3>
+          <span class="p-pill">🧊 아이스팩+보냉팩포장제공</span>
+          <div class="opts">
+            <div class="opt" data-sid="king" data-label="왕" data-unit="24900">
+              <div class="opt-info"><span class="size-badge">왕</span><strong class="price">24,900원</strong></div>
+              <div class="stepper" role="group" aria-label="주문3 반반 대만대왕연어초밥 왕 수량">
+                <button type="button" class="step-btn minus" data-delta="-1" aria-label="주문3 왕 수량 줄이기" disabled>−</button>
+                <span class="qty" aria-live="polite">0</span>
+                <button type="button" class="step-btn plus" data-delta="1" aria-label="주문3 왕 수량 늘리기">+</button>
+              </div>
+            </div>
+            <div class="opt" data-sid="prince" data-label="왕자" data-unit="17900">
+              <div class="opt-info"><span class="size-badge">왕자</span><strong class="price">17,900원</strong></div>
+              <div class="stepper" role="group" aria-label="주문3 반반 대만대왕연어초밥 왕자 수량">
+                <button type="button" class="step-btn minus" data-delta="-1" aria-label="주문3 왕자 수량 줄이기" disabled>−</button>
+                <span class="qty" aria-live="polite">0</span>
+                <button type="button" class="step-btn plus" data-delta="1" aria-label="주문3 왕자 수량 늘리기">+</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 주문4 -->
+      <article class="product" data-pid="p4" data-title="주문4. 연어불닭쌈 2pcs">
+        <div class="p-media">
+          <img src="assets/menu4.jpg" alt="연어불닭쌈" width="1254" height="1254" loading="lazy">
+          <span class="p-chip">주문4</span>
+        </div>
+        <div class="p-body">
+          <h3 class="p-title">연어불닭쌈 <span class="pcs">2pcs</span></h3>
+          <p class="p-desc">불닭볶음면 한 개 분량, 날치알 스파이시 마요 소스동봉</p>
+          <span class="p-pill">🧊 아이스팩+보냉팩포장제공</span>
+          <div class="opts">
+            <div class="opt" data-sid="single" data-label="2pcs" data-unit="16500">
+              <div class="opt-info"><span class="size-badge">2pcs</span><strong class="price">16,500원</strong></div>
+              <div class="stepper" role="group" aria-label="주문4 연어불닭쌈 수량">
+                <button type="button" class="step-btn minus" data-delta="-1" aria-label="주문4 연어불닭쌈 수량 줄이기" disabled>−</button>
+                <span class="qty" aria-live="polite">0</span>
+                <button type="button" class="step-btn plus" data-delta="1" aria-label="주문4 연어불닭쌈 수량 늘리기">+</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 주문5 -->
+      <article class="product" data-pid="p5" data-title="주문5. 날치알 톡톡 연어깍두기 (스파이시마요)">
+        <div class="p-media">
+          <img src="assets/menu5.jpg" alt="날치알 톡톡 연어깍두기 (스파이시마요)" width="1254" height="1254" loading="lazy">
+          <span class="p-chip">주문5</span>
+        </div>
+        <div class="p-body">
+          <h3 class="p-title">날치알 톡톡 연어깍두기 <span class="pcs">(스파이시마요)</span></h3>
+          <span class="p-pill">🧊 아이스팩+보냉팩포장제공</span>
+          <div class="opts">
+            <div class="opt" data-sid="king" data-label="왕 (180g)" data-unit="14900">
+              <div class="opt-info"><span class="size-badge">왕</span><span class="weight">180g</span><strong class="price">14,900원</strong></div>
+              <div class="stepper" role="group" aria-label="주문5 연어깍두기 왕 수량">
+                <button type="button" class="step-btn minus" data-delta="-1" aria-label="주문5 왕 수량 줄이기" disabled>−</button>
+                <span class="qty" aria-live="polite">0</span>
+                <button type="button" class="step-btn plus" data-delta="1" aria-label="주문5 왕 수량 늘리기">+</button>
+              </div>
+            </div>
+            <div class="opt" data-sid="prince" data-label="왕자 (100g)" data-unit="8900">
+              <div class="opt-info"><span class="size-badge">왕자</span><span class="weight">100g</span><strong class="price">8,900원</strong></div>
+              <div class="stepper" role="group" aria-label="주문5 연어깍두기 왕자 수량">
+                <button type="button" class="step-btn minus" data-delta="-1" aria-label="주문5 왕자 수량 줄이기" disabled>−</button>
+                <span class="qty" aria-live="polite">0</span>
+                <button type="button" class="step-btn plus" data-delta="1" aria-label="주문5 왕자 수량 늘리기">+</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- ================= ORDERER ================= -->
+    <section id="orderer" aria-labelledby="ordererTitle">
+      <div class="sec-head"><span class="step-no" aria-hidden="true">2</span><h2 id="ordererTitle">주문자 정보</h2></div>
+      <p class="sec-sub">예약문자를 보내드릴 정보예요. 오탈자가 없게 입력해 주세요.</p>
+
+      <div class="form-card">
+        <div class="field" id="field-name">
+          <label for="name">성함 <span class="req">필수</span></label>
+          <input id="name" name="name" type="text" autocomplete="name" placeholder="성함을 입력해 주세요" maxlength="20">
+          <p class="err" id="nameErr" hidden></p>
+        </div>
+
+        <div class="field" id="field-phone">
+          <label for="phone">연락처 <span class="req">필수</span></label>
+          <input id="phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="010-0000-0000" maxlength="13">
+          <p class="err" id="phoneErr" hidden></p>
+        </div>
+
+        <div class="field" id="field-memo">
+          <label for="memo">요청사항 <span class="opt-tag">선택</span></label>
+          <textarea id="memo" name="memo" rows="2" placeholder="입금자명이 다르거나 요청하실 내용이 있으면 적어주세요" maxlength="200"></textarea>
+        </div>
+
+        <p class="privacy">개인정보 수집·이용 안내 — 수집 항목: 이름, 연락처 · 수집 목적: 예약 안내 · 보유 기간: 제출일로부터 1개월</p>
+      </div>
+    </section>
+
+    <!-- ================= PAYMENT ================= -->
+    <section id="pay" aria-labelledby="payTitle">
+      <div class="sec-head"><span class="step-no" aria-hidden="true">3</span><h2 id="payTitle">입금 계좌 &amp; 주문서 전송</h2></div>
+      <p class="sec-sub">주문서를 문자로 보내고, 아래 계좌로 선입금해 주세요.</p>
+
+      <div class="account-card">
+        <div class="acct-top">
+          <span class="bank-chip">카카오뱅크</span>
+          <span class="holder">예금주 유*원</span>
+        </div>
+        <div class="acct-row">
+          <strong class="acct-no" id="accountNo">3333-33-6634627</strong>
+          <button type="button" class="mini-btn" id="copyAcctBtn" aria-label="계좌번호 3333-33-6634627 복사">계좌번호 복사</button>
+        </div>
+
+        <div class="summary">
+          <div class="summary-head">
+            <span>주문 내역</span>
+            <span class="cnt" id="itemCount"></span>
+          </div>
+          <ul class="summary-list" id="summaryList">
+            <li class="empty">아직 선택한 상품이 없어요.</li>
+          </ul>
+          <div class="total-row">
+            <span>총 입금액</span>
+            <strong id="totalAmount">0원</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="pay-actions">
+        <a class="btn btn-primary" id="smsBtn" href="sms:01035138739">📩 주문 내역 문자로 보내기</a>
+        <p class="sms-note">문자 앱이 열리면 그대로 전송해 주세요.<br>문자 앱이 열리지 않으면 아래 '주문서 텍스트 복사'로 보내주세요.</p>
+
+        <div class="helper-grid">
+          <button type="button" class="btn btn-kakao" id="kakaoBtn">계좌 복사 + 카카오뱅크 열기</button>
+          <button type="button" class="btn btn-toss" id="tossBtn">토스 송금 열기</button>
+        </div>
+        <button type="button" class="btn btn-ghost" id="copyOrderBtn">📋 주문서 텍스트 복사</button>
+        <p class="app-hint" id="appHint" hidden></p>
+      </div>
+    </section>
+
+    <footer class="foot">
+      <strong>👑 킹오브살몬</strong><br>
+      카카오뱅크 3333-33-6634627 (유*원)<br>
+      * 무조건 당일섭취 / 서늘한 실온보관(최대 하루)
+    </footer>
+  </main>
+</div>
+
+<!-- ================= BOTTOM BAR ================= -->
+<div class="bottom-bar">
+  <div class="bar-total">
+    <span>총 입금액</span>
+    <strong id="barTotal">0원</strong>
+  </div>
+  <button type="button" class="bar-btn" id="barSendBtn">📩 주문 문자 보내기</button>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ===== 주문 문자 수신 번호 (확정 시 이 값만 바꾸면 됩니다) ===== */
+  const OWNER_PHONE = "010-3513-8739";
+
+  const BANK = {
+    name: "카카오뱅크",
+    digits: "3333336634627",
+    display: "3333-33-6634627",
+    holder: "유*원"
+  };
+
+  const IS_IOS = /iPad|iPhone|iPod/.test(navigator.userAgent) ||
+    (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  const IS_MOBILE = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+
+  const $ = function (sel, root) { return (root || document).querySelector(sel); };
+  const $$ = function (sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
+  const fmt = function (n) { return Number(n).toLocaleString('ko-KR'); };
+
+  /* ---------- DOM ---------- */
+  const productsEl = $('#products');
+  const smsLink = $('#smsBtn');
+  const barSendBtn = $('#barSendBtn');
+  const nameEl = $('#name');
+  const phoneEl = $('#phone');
+  const memoEl = $('#memo');
+  const summaryList = $('#summaryList');
+  const totalAmountEl = $('#totalAmount');
+  const barTotalEl = $('#barTotal');
+  const itemCountEl = $('#itemCount');
+  const toastEl = $('#toast');
+  const appHintEl = $('#appHint');
+
+  const state = {}; /* "pid|sid" -> qty */
+
+  function qtyKey(pid, sid) { return pid + '|' + sid; }
+  function getQty(pid, sid) { return state[qtyKey(pid, sid)] || 0; }
+
+  /* ---------- Collect selected items from the DOM ---------- */
+  function collectGroups() {
+    const groups = [];
+    $$('.product').forEach(function (card) {
+      const pid = card.dataset.pid;
+      const items = [];
+      $$('.opt', card).forEach(function (opt) {
+        const qty = getQty(pid, opt.dataset.sid);
+        if (qty > 0) {
+          const unit = Number(opt.dataset.unit);
+          items.push({ label: opt.dataset.label, qty: qty, unit: unit, subtotal: qty * unit });
+        }
+      });
+      if (items.length) groups.push({ title: card.dataset.title, items: items });
+    });
+    return groups;
+  }
+
+  /* ---------- Render summary & totals ---------- */
+  function renderSummary(groups, count) {
+    summaryList.textContent = '';
+    if (!groups.length) {
+      const li = document.createElement('li');
+      li.className = 'empty';
+      li.textContent = '아직 선택한 상품이 없어요.';
+      summaryList.appendChild(li);
+      return;
+    }
+    groups.forEach(function (g) {
+      const li = document.createElement('li');
+      li.className = 'sum-item';
+      const title = document.createElement('span');
+      title.className = 'sum-title';
+      title.textContent = g.title;
+      li.appendChild(title);
+      g.items.forEach(function (it) {
+        const row = document.createElement('span');
+        row.className = 'sum-opt';
+        row.textContent = it.label + ' ' + it.qty + '개 · ' + fmt(it.subtotal) + '원';
+        li.appendChild(row);
+      });
+      summaryList.appendChild(li);
+    });
+  }
+
+  function refresh() {
+    let total = 0;
+    let count = 0;
+
+    $$('.product').forEach(function (card) {
+      const pid = card.dataset.pid;
+      let cardQty = 0;
+      $$('.opt', card).forEach(function (opt) {
+        const qty = getQty(pid, opt.dataset.sid);
+        opt.querySelector('.qty').textContent = qty;
+        opt.classList.toggle('active', qty > 0);
+        opt.querySelector('.minus').disabled = (qty === 0);
+        cardQty += qty;
+      });
+      card.classList.toggle('has-item', cardQty > 0);
+    });
+
+    const groups = collectGroups();
+    groups.forEach(function (g) {
+      g.items.forEach(function (it) { total += it.subtotal; count += it.qty; });
+    });
+
+    renderSummary(groups, count);
+    totalAmountEl.textContent = fmt(total) + '원';
+    barTotalEl.textContent = fmt(total) + '원';
+    barTotalEl.classList.toggle('nonzero', total > 0);
+    itemCountEl.textContent = count > 0 ? '총 ' + count + '개' : '';
+
+    updateSmsLink();
+    return { total: total, count: count, groups: groups };
+  }
+
+  /* ---------- Quantity stepper ---------- */
+  productsEl.addEventListener('click', function (e) {
+    const btn = e.target.closest('.step-btn');
+    if (!btn) return;
+    const opt = btn.closest('.opt');
+    const card = btn.closest('.product');
+    if (!opt || !card) return;
+
+    const pid = card.dataset.pid;
+    const sid = opt.dataset.sid;
+    const cur = getQty(pid, sid);
+    const next = Math.max(0, Math.min(99, cur + Number(btn.dataset.delta)));
+    if (next === cur) return;
+
+    if (next === 0) delete state[qtyKey(pid, sid)];
+    else state[qtyKey(pid, sid)] = next;
+
+    refresh();
+  });
+
+  /* ---------- Phone formatting ---------- */
+  function formatPhone(digits) {
+    const d = String(digits || '').replace(/\D/g, '').slice(0, 11);
+    if (!d) return '';
+    if (d.indexOf('02') === 0) {
+      if (d.length <= 5) return d.replace(/^(\d{2})(\d+)$/, '$1-$2');
+      if (d.length <= 9) return d.replace(/^(\d{2})(\d{3})(\d+)$/, '$1-$2-$3');
+      return d.replace(/^(\d{2})(\d{4})(\d+)$/, '$1-$2-$3');
+    }
+    if (d.length <= 3) return d;
+    if (d.length <= 7) return d.replace(/^(\d{3})(\d+)$/, '$1-$2');
+    if (d.length <= 10) return d.replace(/^(\d{3})(\d{3})(\d+)$/, '$1-$2-$3');
+    return d.replace(/^(\d{3})(\d{4})(\d{4})$/, '$1-$2-$3');
+  }
+
+  phoneEl.addEventListener('input', function () {
+    const digits = phoneEl.value.replace(/\D/g, '').slice(0, 11);
+    phoneEl.value = formatPhone(digits);
+    clearFieldError('field-phone', 'phoneErr');
+    updateSmsLink();
+  });
+  nameEl.addEventListener('input', function () {
+    clearFieldError('field-name', 'nameErr');
+    updateSmsLink();
+  });
+  memoEl.addEventListener('input', function () { updateSmsLink(); });
+
+  /* ---------- SMS body & href ---------- */
+  function currentTotal() {
+    let total = 0;
+    collectGroups().forEach(function (g) {
+      g.items.forEach(function (it) { total += it.subtotal; });
+    });
+    return total;
+  }
+
+  function buildBody() {
+    const groups = collectGroups();
+    const total = currentTotal();
+    const name = nameEl.value.trim();
+    const phone = formatPhone(phoneEl.value);
+    const memo = memoEl.value.trim();
+
+    const lines = ['[킹오브살몬 주문서]'];
+    if (groups.length) {
+      groups.forEach(function (g) {
+        lines.push(g.title);
+        g.items.forEach(function (it) {
+          lines.push('- ' + it.label + ' ' + it.qty + '개 · ' + fmt(it.subtotal) + '원');
+        });
+      });
+    } else {
+      lines.push('- (선택한 상품 없음)');
+    }
+    lines.push('');
+    lines.push('총 입금액: ' + fmt(total) + '원');
+    lines.push('입금자명: ' + (name || '(미입력)'));
+    lines.push('연락처: ' + (phone || '(미입력)'));
+    if (memo) lines.push('요청사항: ' + memo);
+    lines.push('입금 계좌: ' + BANK.name + ' ' + BANK.display + ' (' + BANK.holder + ')');
+    return lines.join('\n');
+  }
+
+  function updateSmsLink() {
+    const digits = OWNER_PHONE.replace(/\D/g, '');
+    const sep = IS_IOS ? '&' : '?'; /* iOS: sms:number&body= , Android: sms:number?body= */
+    smsLink.setAttribute('href', 'sms:' + digits + sep + 'body=' + encodeURIComponent(buildBody()));
+  }
+
+  /* ---------- Validation & sending ---------- */
+  function clearFieldError(fieldId, errId) {
+    const field = document.getElementById(fieldId);
+    const err = document.getElementById(errId);
+    if (field) field.classList.remove('invalid');
+    if (err) { err.hidden = true; err.textContent = ''; }
+  }
+
+  function setFieldError(fieldId, errId, message) {
+    const field = document.getElementById(fieldId);
+    const err = document.getElementById(errId);
+    if (field) field.classList.add('invalid');
+    if (err) { err.hidden = false; err.textContent = message; }
+  }
+
+  function validateAndSend(e) {
+    if (e) e.preventDefault();
+    clearFieldError('field-name', 'nameErr');
+    clearFieldError('field-phone', 'phoneErr');
+
+    const res = refresh();
+
+    if (res.count === 0) {
+      showToast('주문하실 상품을 먼저 선택해 주세요.');
+      document.getElementById('products').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      return;
+    }
+
+    let ok = true;
+    if (!nameEl.value.trim()) {
+      setFieldError('field-name', 'nameErr', '성함을 입력해 주세요.');
+      ok = false;
+    }
+    const digits = phoneEl.value.replace(/\D/g, '');
+    if (!digits) {
+      setFieldError('field-phone', 'phoneErr', '연락처를 입력해 주세요.');
+      ok = false;
+    } else if (digits.length < 9 || digits.length > 11) {
+      setFieldError('field-phone', 'phoneErr', '연락처를 정확히 입력해 주세요.');
+      ok = false;
+    }
+
+    if (!ok) {
+      showToast('주문자 정보를 확인해 주세요.');
+      const firstInvalid = $('.field.invalid');
+      if (firstInvalid) {
+        firstInvalid.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        const input = firstInvalid.querySelector('input, textarea');
+        if (input) setTimeout(function () { input.focus({ preventScroll: true }); }, 350);
+      }
+      return;
+    }
+
+    updateSmsLink();
+    window.location.href = smsLink.getAttribute('href');
+  }
+
+  smsLink.addEventListener('click', validateAndSend);
+  barSendBtn.addEventListener('click', validateAndSend);
+
+  /* ---------- Toast & clipboard ---------- */
+  let toastTimer = null;
+  function showToast(message) {
+    toastEl.textContent = message;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove('show'); }, 2800);
+  }
+
+  function copyText(text) {
+    if (navigator.clipboard && window.isSecureContext) {
+      return navigator.clipboard.writeText(text).then(function () { return true; }, fallbackCopy);
+    }
+    return Promise.resolve(fallbackCopy());
+
+    function fallbackCopy() {
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.cssText = 'position:fixed;top:0;left:0;width:1px;height:1px;opacity:0;';
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        ta.setSelectionRange(0, text.length);
+        const ok = document.execCommand('copy');
+        ta.remove();
+        return ok;
+      } catch (err) {
+        return false;
+      }
+    }
+  }
+
+  function showAppHint(message) {
+    appHintEl.textContent = message;
+    appHintEl.hidden = false;
+  }
+
+  $('#copyAcctBtn').addEventListener('click', function () {
+    copyText(BANK.digits).then(function (ok) {
+      if (ok) showToast('계좌번호가 복사되었어요. 카카오뱅크 앱에서 입금해 주세요.');
+      else showToast('복사에 실패했어요. 계좌번호를 길게 눌러 복사해 주세요.');
+    });
+  });
+
+  $('#kakaoBtn').addEventListener('click', function () {
+    copyText(BANK.digits).then(function (ok) {
+      showToast(ok ? '계좌번호 복사 완료! 카카오뱅크 앱에서 입금해 주세요.' : '복사에 실패했어요. 계좌번호를 직접 입력해 주세요.');
+      showAppHint('앱이 자동으로 열리지 않으면 카카오뱅크 앱을 직접 열어 계좌번호를 붙여넣어 주세요.');
+      if (IS_MOBILE) setTimeout(function () { window.location.href = 'kakaobank://'; }, 700);
+    });
+  });
+
+  $('#tossBtn').addEventListener('click', function () {
+    copyText(BANK.digits).then(function (ok) {
+      showToast(ok ? '계좌번호 복사 완료! 토스 앱에서 입금해 주세요.' : '복사에 실패했어요. 계좌번호를 직접 입력해 주세요.');
+      showAppHint('앱이 자동으로 열리지 않으면 토스 앱을 직접 열어 계좌번호를 붙여넣어 주세요.');
+      if (IS_MOBILE) setTimeout(function () { window.location.href = 'supertoss://'; }, 700);
+    });
+  });
+
+  $('#copyOrderBtn').addEventListener('click', function () {
+    updateSmsLink();
+    copyText(buildBody()).then(function (ok) {
+      showToast(ok ? '주문서가 복사되었어요. 문자나 카카오톡에 붙여넣어 보내 주세요.' : '복사에 실패했어요. 주문 내역을 직접 적어 보내 주세요.');
+    });
+  });
+
+  /* ---------- Init ---------- */
+  refresh();
+})();
+</script>
+</body>
+</html>
