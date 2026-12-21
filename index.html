@@ -227,7 +227,6 @@ section{margin-top:30px;}
 .field.invalid input, .field.invalid textarea{border-color:#D93B2B; background:#FFF8F6;}
 .err{margin:0; font-size:12.5px; color:#C4311F; font-weight:700;}
 .err[hidden]{display:none;}
-.privacy{margin:0; padding-top:12px; border-top:1px dashed var(--line-strong); font-size:11.5px; color:var(--muted); line-height:1.6;}
 
 /* ---------- Account & payment ---------- */
 .account-card{background:var(--card); border:1px solid var(--line); border-radius:24px; box-shadow:var(--shadow); padding:16px;}
@@ -543,27 +542,19 @@ section{margin-top:30px;}
     <!-- ================= ORDERER ================= -->
     <section id="orderer" aria-labelledby="ordererTitle">
       <div class="sec-head"><span class="step-no" aria-hidden="true">3</span><h2 id="ordererTitle">주문자 정보</h2></div>
-      <p class="sec-sub">예약문자를 보내드릴 정보예요. 오탈자가 없게 입력해 주세요.</p>
+      <p class="sec-sub">입금자명(성함)을 입력해 주세요. 확인 문자는 보내주신 번호로 보내드려요.</p>
 
       <div class="form-card">
         <div class="field" id="field-name">
-          <label for="name">성함 <span class="req">필수</span></label>
-          <input id="name" name="name" type="text" autocomplete="name" placeholder="성함을 입력해 주세요" maxlength="20">
+          <label for="name">입금자명 (성함) <span class="req">필수</span></label>
+          <input id="name" name="name" type="text" autocomplete="name" placeholder="입금자명(성함)을 입력해 주세요" maxlength="20">
           <p class="err" id="nameErr" hidden></p>
-        </div>
-
-        <div class="field" id="field-phone">
-          <label for="phone">연락처 <span class="req">필수</span></label>
-          <input id="phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="010-0000-0000" maxlength="13">
-          <p class="err" id="phoneErr" hidden></p>
         </div>
 
         <div class="field" id="field-memo">
           <label for="memo">요청사항 <span class="opt-tag">선택</span></label>
-          <textarea id="memo" name="memo" rows="2" placeholder="입금자명이 다르거나 요청하실 내용이 있으면 적어주세요" maxlength="200"></textarea>
+          <textarea id="memo" name="memo" rows="2" placeholder="요청하실 내용이 있으면 적어주세요" maxlength="200"></textarea>
         </div>
-
-        <p class="privacy">개인정보 수집·이용 안내 — 수집 항목: 이름, 연락처 · 수집 목적: 예약 안내 · 보유 기간: 제출일로부터 1개월</p>
       </div>
     </section>
 
@@ -666,7 +657,6 @@ section{margin-top:30px;}
   const smsLink = $('#smsBtn');
   const barSendBtn = $('#barSendBtn');
   const nameEl = $('#name');
-  const phoneEl = $('#phone');
   const memoEl = $('#memo');
   const summaryList = $('#summaryList');
   const totalAmountEl = $('#totalAmount');
@@ -898,27 +888,6 @@ section{margin-top:30px;}
     updateSmsLink();
   });
 
-  /* ---------- Phone formatting ---------- */
-  function formatPhone(digits) {
-    const d = String(digits || '').replace(/\D/g, '').slice(0, 11);
-    if (!d) return '';
-    if (d.indexOf('02') === 0) {
-      if (d.length <= 5) return d.replace(/^(\d{2})(\d+)$/, '$1-$2');
-      if (d.length <= 9) return d.replace(/^(\d{2})(\d{3})(\d+)$/, '$1-$2-$3');
-      return d.replace(/^(\d{2})(\d{4})(\d+)$/, '$1-$2-$3');
-    }
-    if (d.length <= 3) return d;
-    if (d.length <= 7) return d.replace(/^(\d{3})(\d+)$/, '$1-$2');
-    if (d.length <= 10) return d.replace(/^(\d{3})(\d{3})(\d+)$/, '$1-$2-$3');
-    return d.replace(/^(\d{3})(\d{4})(\d{4})$/, '$1-$2-$3');
-  }
-
-  phoneEl.addEventListener('input', function () {
-    const digits = phoneEl.value.replace(/\D/g, '').slice(0, 11);
-    phoneEl.value = formatPhone(digits);
-    clearFieldError('field-phone', 'phoneErr');
-    updateSmsLink();
-  });
   nameEl.addEventListener('input', function () {
     clearFieldError('field-name', 'nameErr');
     updateSmsLink();
@@ -938,7 +907,6 @@ section{margin-top:30px;}
     const groups = collectGroups();
     const total = currentTotal();
     const name = nameEl.value.trim();
-    const phone = formatPhone(phoneEl.value);
     const memo = memoEl.value.trim();
 
     const lines = ['[킹오브살몬 주문서]'];
@@ -956,7 +924,6 @@ section{margin-top:30px;}
     lines.push('픽업 일시: ' + (pickup.date && pickup.time ? dateLabel(pickup.date) + ' ' + pickup.time : '(미선택)'));
     lines.push('총 입금액: ' + fmt(total) + '원');
     lines.push('입금자명: ' + (name || '(미입력)'));
-    lines.push('연락처: ' + (phone || '(미입력)'));
     if (memo) lines.push('요청사항: ' + memo);
     lines.push('입금 계좌: ' + BANK.name + ' ' + BANK.display + ' (' + BANK.holder + ')');
     return lines.join('\n');
@@ -986,7 +953,6 @@ section{margin-top:30px;}
   function validateAndSend(e) {
     if (e) e.preventDefault();
     clearFieldError('field-name', 'nameErr');
-    clearFieldError('field-phone', 'phoneErr');
 
     const res = refresh();
 
@@ -1011,20 +977,12 @@ section{margin-top:30px;}
       ok = false;
     }
     if (!nameEl.value.trim()) {
-      setFieldError('field-name', 'nameErr', '성함을 입력해 주세요.');
-      ok = false;
-    }
-    const digits = phoneEl.value.replace(/\D/g, '');
-    if (!digits) {
-      setFieldError('field-phone', 'phoneErr', '연락처를 입력해 주세요.');
-      ok = false;
-    } else if (digits.length < 9 || digits.length > 11) {
-      setFieldError('field-phone', 'phoneErr', '연락처를 정확히 입력해 주세요.');
+      setFieldError('field-name', 'nameErr', '입금자명(성함)을 입력해 주세요.');
       ok = false;
     }
 
     if (!ok) {
-      showToast(pickupOk ? '주문자 정보를 확인해 주세요.' : '픽업 날짜와 시간을 선택해 주세요.');
+      showToast(pickupOk ? '입금자명을 확인해 주세요.' : '픽업 날짜와 시간을 선택해 주세요.');
       const firstInvalid = $('.field.invalid');
       if (firstInvalid) {
         firstInvalid.scrollIntoView({ behavior: 'smooth', block: 'center' });
