@@ -39,8 +39,11 @@ body{
   line-height:1.5;
   letter-spacing:-0.01em;
   word-break:keep-all;
+  overflow-wrap:break-word;
+  text-wrap:pretty;
   overflow-x:hidden;
 }
+.nowrap{white-space:nowrap;}
 button,input,textarea{font:inherit; color:inherit;}
 img{display:block; max-width:100%;}
 .app{
@@ -96,7 +99,7 @@ img{display:block; max-width:100%;}
 }
 .notice-head{display:flex; align-items:center; gap:8px; font-size:13px; font-weight:800; letter-spacing:.02em; color:var(--coral-text); position:relative; z-index:1;}
 .notice-head .dot{width:20px; height:20px; border-radius:50%; background:var(--coral); color:#fff; font-size:12px; display:inline-flex; align-items:center; justify-content:center; font-weight:900; flex:none;}
-.notice-lead{margin:10px 0 0; font-size:15.5px; font-weight:800; line-height:1.5; color:var(--ink); position:relative; z-index:1;}
+.notice-lead{margin:10px 0 0; font-size:15.5px; font-weight:800; line-height:1.5; color:var(--ink); position:relative; z-index:1; text-wrap:balance;}
 .notice-list{list-style:none; margin:12px 0 0; padding:12px 0 0; border-top:1px dashed var(--line-strong); display:grid; gap:8px; position:relative; z-index:1;}
 .notice-list li{display:block; font-size:13.5px; line-height:1.55; color:var(--ink-soft); font-weight:500;}
 .notice-list .ast{color:var(--coral); font-weight:900; margin-right:5px;}
@@ -347,8 +350,8 @@ section{margin-top:30px;}
       <div class="notice-head"><span class="dot" aria-hidden="true">!</span>구매 전 꼭 확인해주세요</div>
       <p class="notice-lead">연어가 왕 두꺼운 대만대왕연어초밥 🍣 앞으로는 대만 안 가셔도 됩니다!</p>
       <ul class="notice-list">
-        <li><span class="ast" aria-hidden="true">*</span> 주문 문자 발송 후 기재된 계좌로 <strong>'선입금 필수'</strong>입니다.</li>
-        <li><span class="ast" aria-hidden="true">*</span> 선입금 확인 후 <strong>'예약문자 순차발송'</strong>됩니다.</li>
+        <li><span class="ast" aria-hidden="true">*</span> 주문 문자 발송 후 기재된 계좌로 <span class="nowrap"><strong>'선입금 필수'</strong>입니다.</span></li>
+        <li><span class="ast" aria-hidden="true">*</span> 선입금 확인 후 <span class="nowrap"><strong>'예약문자 순차발송'</strong>됩니다.</span></li>
         <li><span class="ast" aria-hidden="true">*</span> 무조건 당일섭취 / 서늘한 실온보관(최대 하루)</li>
       </ul>
     </section>
@@ -356,7 +359,7 @@ section{margin-top:30px;}
     <!-- ================= PRODUCTS ================= -->
     <section id="products" aria-labelledby="productsTitle">
       <div class="sec-head"><span class="step-no" aria-hidden="true">1</span><h2 id="productsTitle">주문 상품 선택</h2></div>
-      <p class="sec-sub">원하는 상품과 사이즈를 골라 수량을 맞춰주세요. 중복 선택이 가능해요.</p>
+      <p class="sec-sub">원하는 상품과 사이즈를 골라 수량을 맞춰주세요. <span class="nowrap">중복 선택이 가능해요.</span></p>
       <div class="size-guide" role="note">
         <span class="sg-label">사이즈 안내</span>
         <span class="sg-text"><strong>왕</strong>(대왕 사이즈) / <strong>왕자</strong>(조금 작은 사이즈)</span>
@@ -464,7 +467,7 @@ section{margin-top:30px;}
         </div>
         <div class="p-body">
           <h3 class="p-title">연어불닭쌈 <span class="pcs">2pcs</span></h3>
-          <p class="p-desc">불닭볶음면 한 개 분량, 날치알 스파이시 마요 소스동봉</p>
+          <p class="p-desc">불닭볶음면 한 개 분량, 날치알 <span class="nowrap">스파이시 마요 소스동봉</span></p>
           <span class="p-pill">🧊 아이스팩+보냉팩포장제공</span>
           <div class="opts">
             <div class="opt" data-sid="single" data-label="2pcs" data-unit="16500">
@@ -513,7 +516,7 @@ section{margin-top:30px;}
     <!-- ================= PICKUP ================= -->
     <section id="pickup" aria-labelledby="pickupTitle">
       <div class="sec-head"><span class="step-no" aria-hidden="true">2</span><h2 id="pickupTitle">픽업 날짜 &amp; 시간</h2></div>
-      <p class="sec-sub">픽업 받으실 날짜와 시간을 선택해 주세요. 날짜·시간 모두 필수예요.</p>
+      <p class="sec-sub">픽업 받으실 날짜와 시간을 선택해 주세요. <span class="nowrap">날짜·시간 모두 필수예요.</span></p>
 
       <div class="pickup-card">
         <div class="pickup-place">
@@ -532,7 +535,7 @@ section{margin-top:30px;}
 
         <div class="field" id="field-time">
           <div class="field-label" id="timeLabel">픽업 시간 <span class="req">필수</span></div>
-          <p class="time-hint" id="timeHint">날짜를 먼저 선택하면 픽업 가능한 시간이 표시돼요.</p>
+          <p class="time-hint" id="timeHint">날짜를 선택하면 픽업 시간이 표시돼요.</p>
           <div class="chip-grid times" id="timeChips" role="group" aria-labelledby="timeLabel" hidden></div>
           <p class="err" id="timeErr" hidden></p>
         </div>
@@ -542,7 +545,7 @@ section{margin-top:30px;}
     <!-- ================= ORDERER ================= -->
     <section id="orderer" aria-labelledby="ordererTitle">
       <div class="sec-head"><span class="step-no" aria-hidden="true">3</span><h2 id="ordererTitle">주문자 정보</h2></div>
-      <p class="sec-sub">입금자명(성함)을 입력해 주세요. 확인 문자는 보내주신 번호로 보내드려요.</p>
+      <p class="sec-sub">입금자명(성함)을 입력해 주세요. <span class="nowrap">확인 문자는 보내주신 번호로 보내드려요.</span></p>
 
       <div class="form-card">
         <div class="field" id="field-name">
@@ -590,7 +593,7 @@ section{margin-top:30px;}
 
       <div class="pay-actions">
         <a class="btn btn-primary" id="smsBtn" href="sms:01035138739">📩 주문 내역 문자로 보내기</a>
-        <p class="sms-note">문자 앱이 열리면 그대로 전송해 주세요.<br>문자 앱이 열리지 않으면 아래 '주문서 텍스트 복사'로 보내주세요.</p>
+        <p class="sms-note">문자 앱이 열리면 그대로 전송해 주세요.<br>문자 앱이 열리지 않으면 아래 <span class="nowrap">'주문서 텍스트 복사'로</span> 보내주세요.</p>
 
         <div class="helper-grid">
           <button type="button" class="btn btn-kakao" id="kakaoBtn">계좌 복사 + 카카오뱅크 열기</button>
@@ -836,7 +839,7 @@ section{margin-top:30px;}
       timeChipsEl.hidden = true;
       timeHintEl.hidden = false;
       timeHintEl.textContent = pickupDates.length
-        ? '날짜를 먼저 선택하면 픽업 가능한 시간이 표시돼요.'
+        ? '날짜를 선택하면 픽업 시간이 표시돼요.'
         : '예약 가능한 픽업 날짜가 없어요. 매장으로 문의해 주세요.';
       return;
     }
