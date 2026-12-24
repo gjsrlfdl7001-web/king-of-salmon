@@ -268,10 +268,35 @@ section{margin-top:30px;}
 }
 .btn:active{transform:scale(.985);}
 .btn-primary{background:linear-gradient(135deg,#E8522A 0%,#D5401C 100%); color:#fff; box-shadow:0 12px 24px -10px rgba(213,64,28,.55);}
-.btn-kakao{background:#FEE500; color:#191600; min-height:52px; font-size:13.5px; border-radius:14px;}
-.btn-toss{background:#0064FF; color:#fff; min-height:52px; font-size:14.5px; border-radius:14px;}
 .btn-ghost{background:#fff; border:1.5px solid var(--line-strong); color:var(--ink); min-height:50px; font-size:14.5px; border-radius:14px;}
-.helper-grid{display:grid; grid-template-columns:1.15fr .85fr; gap:8px;}
+.kp-mark{
+  display:inline-flex; align-items:center; justify-content:center; flex:none;
+  height:24px; padding:0 8px; border-radius:8px;
+  background:#191600; color:#FEE500; font-size:12.5px; font-weight:900; letter-spacing:-0.02em; line-height:1;
+}
+.kakaopay-btn{
+  width:100%; min-height:54px; border-radius:16px; padding:10px 14px;
+  background:#FEE500; color:#191600;
+  font-size:16px; font-weight:800; letter-spacing:-0.01em; line-height:1.35;
+  display:inline-flex; align-items:center; justify-content:center; gap:8px;
+  text-decoration:none; cursor:pointer;
+  box-shadow:0 12px 24px -14px rgba(191,152,0,.6);
+  transition:transform .08s, filter .12s;
+}
+.kakaopay-btn:active{transform:scale(.985); filter:brightness(.96);}
+.kakaopay-btn:focus-visible, .notice-kp:focus-visible{outline:3px solid rgba(242,98,60,.45); outline-offset:2px;}
+.notice-kp{
+  position:relative; z-index:1;
+  margin-top:13px; min-height:48px; padding:8px 12px; border-radius:14px;
+  background:#FEE500; color:#191600;
+  font-size:14.5px; font-weight:800; letter-spacing:-0.01em; line-height:1.3;
+  display:flex; align-items:center; justify-content:center; gap:7px;
+  text-decoration:none; transition:transform .08s, filter .12s;
+}
+.notice-kp:active{transform:scale(.985); filter:brightness(.96);}
+.notice-kp .kp-mark{height:22px; font-size:12px;}
+.pay-divider{display:flex; align-items:center; gap:10px; margin-top:4px; font-size:12px; font-weight:800; letter-spacing:.02em; color:var(--muted);}
+.pay-divider::before, .pay-divider::after{content:""; flex:1; height:1px; background:var(--line-strong);}
 .sms-note{margin:0; font-size:12px; color:var(--muted); text-align:center; line-height:1.55;}
 .app-hint{margin:0; font-size:12px; color:var(--muted); text-align:center; line-height:1.55; background:#F4ECE4; border-radius:12px; padding:10px 12px;}
 .app-hint[hidden]{display:none;}
@@ -318,7 +343,6 @@ section{margin-top:30px;}
   .app{padding-left:14px; padding-right:14px;}
   .acct-row{flex-wrap:wrap;}
   .acct-no{font-size:19px;}
-  .helper-grid{grid-template-columns:1fr;}
   .bar-btn{padding:0 13px; font-size:14px;}
 }
 
@@ -354,6 +378,7 @@ section{margin-top:30px;}
         <li><span class="ast" aria-hidden="true">*</span> 선입금 확인 후 <span class="nowrap"><strong>'예약문자 순차발송'</strong>됩니다.</span></li>
         <li><span class="ast" aria-hidden="true">*</span> 무조건 당일섭취 / 서늘한 실온보관(최대 하루)</li>
       </ul>
+      <a class="notice-kp" id="noticeKakaoPay" href="https://qr.kakaopay.com/Ej7ppLuLS" target="_blank" rel="noopener"><span class="kp-mark" aria-hidden="true">pay</span> 카카오페이로 송금하기</a>
     </section>
 
     <!-- ================= PRODUCTS ================= -->
@@ -595,10 +620,11 @@ section{margin-top:30px;}
         <a class="btn btn-primary" id="smsBtn" href="sms:01086048331">📩 주문 내역 문자로 보내기</a>
         <p class="sms-note">문자 앱이 열리면 그대로 전송해 주세요.<br>문자 앱이 열리지 않으면 아래 <span class="nowrap">'주문서 텍스트 복사'로</span> 보내주세요.</p>
 
-        <div class="helper-grid">
-          <button type="button" class="btn btn-kakao" id="kakaoBtn">계좌 복사 + 카카오뱅크 열기</button>
-          <button type="button" class="btn btn-toss" id="tossBtn">토스 송금 열기</button>
-        </div>
+        <div class="pay-divider" aria-hidden="true">선입금 · 송금</div>
+        <a class="kakaopay-btn" id="kakaopayBtn" href="https://qr.kakaopay.com/Ej7ppLuLS" target="_blank" rel="noopener"><span class="kp-mark" aria-hidden="true">pay</span> 카카오페이로 송금하기</a>
+        <p class="sms-note">버튼을 누르면 카카오페이 송금 화면이 열려요.<br>주문서의 총 입금액을 확인하고 보내주세요.</p>
+
+        <button type="button" class="btn btn-ghost" id="kakaoBtn">계좌 복사 + 카카오뱅크 열기</button>
         <button type="button" class="btn btn-ghost" id="copyOrderBtn">📋 주문서 텍스트 복사</button>
         <p class="app-hint" id="appHint" hidden></p>
       </div>
@@ -1053,14 +1079,6 @@ section{margin-top:30px;}
       showToast(ok ? '계좌번호 복사 완료! 카카오뱅크 앱에서 입금해 주세요.' : '복사에 실패했어요. 계좌번호를 직접 입력해 주세요.');
       showAppHint('앱이 자동으로 열리지 않으면 카카오뱅크 앱을 직접 열어 계좌번호를 붙여넣어 주세요.');
       if (IS_MOBILE) setTimeout(function () { window.location.href = 'kakaobank://'; }, 700);
-    });
-  });
-
-  $('#tossBtn').addEventListener('click', function () {
-    copyText(BANK.digits).then(function (ok) {
-      showToast(ok ? '계좌번호 복사 완료! 토스 앱에서 입금해 주세요.' : '복사에 실패했어요. 계좌번호를 직접 입력해 주세요.');
-      showAppHint('앱이 자동으로 열리지 않으면 토스 앱을 직접 열어 계좌번호를 붙여넣어 주세요.');
-      if (IS_MOBILE) setTimeout(function () { window.location.href = 'supertoss://'; }, 700);
     });
   });
 
